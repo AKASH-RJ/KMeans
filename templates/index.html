@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Student Lifestyle Clustering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>College Student Lifestyle Clustering</h1>
+        <form method="POST">
+            <label>Study Hours/Day:</label>
+            <input type="number" step="0.1" name="study_hours" required>
+
+            <label>Sleep Hours/Day:</label>
+            <input type="number" step="0.1" name="sleep_hours" required>
+
+            <label>Extracurricular Activities Count:</label>
+            <input type="number" name="activities" required>
+
+            <button type="submit">Predict Lifestyle</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">{{ prediction }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
